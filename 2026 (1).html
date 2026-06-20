@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>2026丙午年头像九宫飞星预测分析报告</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ink: '#232E26',       /* 深墨绿 */
+                        gold: '#C5A87C',      /* 香槟金 */
+                        paper: '#F7F5F0',     /* 米白宣纸 */
+                        fire: '#A84B4B',      /* 克制红 */
+                        water: '#6B8396',     /* 雾蓝 */
+                        wood: '#7B8C75',      /* 淡绿 */
+                        metal: '#D2B98B',     /* 亮金 */
+                        earth: '#D1C2A5',     /* 米金 */
+                        border: '#E2D9C8'     /* 边框色 */
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif SC"', '"Songti SC"', 'STSong', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&display=swap');
+        
+        body {
+            background-color: #1a1a1a;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Paper texture overlay */
+        .paper-texture {
+            background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        .tab-active {
+            background-color: #232E26;
+            color: #C5A87C;
+            border-color: #232E26;
+        }
+        
+        .tab-inactive {
+            background-color: transparent;
+            color: #232E26;
+            border-color: #C5A87C;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(to right, #B8965B, #D2B98B, #B8965B);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* ======= 优化后的头像相框样式 ======= */
+        .avatar-frame {
+            width: min(62vw, 260px);
+            aspect-ratio: 1 / 1;
+            margin: 28px auto;
+            padding: 10px;
+            border: 1px solid rgba(188, 154, 91, 0.75);
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 18px 45px rgba(45, 38, 24, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative; /* 确保挂载的罗盘线和AI按钮定位正常 */
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .avatar-frame:hover img {
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+<body class="text-ink antialiased">
+    
+    <main class="max-w-[430px] mx-auto bg-paper min-h-screen relative shadow-2xl overflow-x-hidden pb-20">
+        
+        <div class="absolute inset-0 paper-texture z-0"></div>
+
+        <!-- ================= HERO SECTION ================= -->
+        <section class="relative z-10 pt-10 px-6 pb-12 flex flex-col items-center border-b border-border">
+            <div class="flex flex-wrap justify-center gap-2 mb-6 text-[10px] tracking-wider">
+                <span class="px-2 py-1 border border-ink/20 rounded-sm text-ink/70">趣味参考</span>
+                <span class="px-2 py-1 border border-ink/20 rounded-sm text-ink/70">内容由AI生成</span>
+                <span class="px-2 py-1 border border-ink/20 rounded-sm text-ink/70">切勿当真</span>
+            </div>
+
+            <h1 class="font-serif text-2xl font-bold text-center mb-2 leading-tight">2026丙午年<br>头像九宫飞星预测</h1>
+            <p class="text-xs text-ink/60 mb-8 tracking-widest uppercase">Analysis Report</p>
+
+            <div class="w-full bg-ink text-gold text-xs py-2 px-4 rounded-sm text-center mb-4 shadow-sm">
+                男性｜公众人物/艺人｜事业 · 财运 · 婚姻
+            </div>
+
+            <!-- ================= Core Avatar Display ================= -->
+            <div class="flex flex-col items-center w-full mb-8 z-20 relative">
+                <!-- Avatar Preview Frame -->
+                <div class="avatar-frame group relative" style="margin-top: 0; margin-bottom: 16px;">
+                    <!-- Interactive Badge -->
+                    <div class="absolute -top-3 -right-3 z-30 bg-gold text-ink text-[10px] font-bold px-3 py-1.5 rounded-full shadow-lg flex items-center gap-1 animate-bounce cursor-pointer hover:bg-gold/90 transition-colors" onclick="toggleChatModal()">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        AI 追问
+                    </div>
+
+                    <div class="w-full h-full relative flex items-center justify-center">
+                        <!-- Hidden file input -->
+                        <input type="file" id="avatar-upload-input" accept="image/jpeg, image/png, image/webp" class="hidden" onchange="handleAvatarUpload(event)">
+                        
+                        <!-- Upload Placeholder -->
+                        <div id="avatar-placeholder" class="absolute inset-0 bg-white/60 border border-dashed border-gold/40 flex flex-col items-center justify-center text-center cursor-pointer transition-colors hover:bg-gold/10 z-10" onclick="document.getElementById('avatar-upload-input').click()">
+                            <svg class="w-6 h-6 mb-2 text-gold opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                            <div class="text-[10px] text-ink/60 mt-1 leading-relaxed">
+                                点击上传头像图<br>支持 JPG / PNG / WEBP<br>建议使用正方形图片
+                            </div>
+                        </div>
+                        
+                        <!-- Image Preview -->
+                        <img id="avatar-img" src="" alt="用户头像" class="w-full h-full object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105 hidden z-10 cursor-pointer" onclick="document.getElementById('avatar-upload-input').click()">
+                    </div>
+                    
+                    <!-- Compass accents -->
+                    <div class="absolute top-0 left-1/2 w-[1px] h-3 bg-gold -translate-x-1/2 -translate-y-full"></div>
+                    <div class="absolute bottom-0 left-1/2 w-[1px] h-3 bg-gold -translate-x-1/2 translate-y-full"></div>
+                    <div class="absolute left-0 top-1/2 h-[1px] w-3 bg-gold -translate-x-full -translate-y-1/2"></div>
+                    <div class="absolute right-0 top-1/2 h-[1px] w-3 bg-gold translate-x-full -translate-y-1/2"></div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="flex items-center gap-3">
+                    <button id="btn-upload" class="px-4 py-1.5 bg-ink text-gold text-xs rounded-sm border border-gold/30 shadow-sm hover:bg-ink/90 transition-colors focus:outline-none" onclick="document.getElementById('avatar-upload-input').click()">
+                        上传微博头像
+                    </button>
+                    <button id="btn-clear" class="px-4 py-1.5 bg-paper text-ink/70 text-xs rounded-sm border border-ink/20 shadow-sm hover:bg-ink/10 transition-colors focus:outline-none hidden" onclick="clearAvatar()">
+                        清除头像
+                    </button>
+                </div>
+            </div>
+            <!-- ================= End Avatar Display ================= -->
+
+            <div class="text-center px-2">
+                <p class="font-serif text-lg text-ink font-semibold mb-3">红蓝交织，水火相激，<br>金象成形，木藏笔势，土气不足。</p>
+                <p class="text-sm text-ink/70 leading-relaxed text-justify">此头像有事业声量、商业机会与感情动象，但也需稳住舆论、合作与情绪节奏。</p>
+            </div>
+
+            <button onclick="scrollToSection('analysis-start')" class="mt-10 flex flex-col items-center text-gold group">
+                <span class="text-xs tracking-widest mb-2 font-medium">开始查看专属分析</span>
+                <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </button>
+        </section>
+
+        <div id="analysis-start"></div>
+
+        <!-- ================= MODULE 1: 整体气场 ================= -->
+        <section class="relative z-10 px-6 py-10 fade-in-up">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-4 bg-gold"></div>
+                <h2 class="font-serif text-xl font-bold">① 整体气场</h2>
+            </div>
+            
+            <div id="mod1-card" class="border border-border bg-white/50 p-5 rounded-md shadow-sm transition-all duration-300 cursor-pointer hover:border-gold/50" onclick="toggleMod1()">
+                <p class="font-serif text-md font-semibold mb-2">流量、表达与情绪张力</p>
+                <p id="mod1-text" class="text-sm text-ink/80 leading-relaxed line-clamp-3 transition-all duration-300">
+                    红蓝交织，水火相激，金象成形，木藏笔势，土气不足。此头像事业传播力强、艺术辨识度高，适合公众表达与作品输出；但2026年也容易出现热度、争议、合作、人际和情绪压力同时交织的局面。事业能动，财运能聚，婚姻感情则不宜被外界声音推动，宜低调慢稳。
+                </p>
+                <div class="text-center mt-3 text-gold text-xs">点击展开/收起</div>
+            </div>
+        </section>
+
+        <!-- ================= MODULE 2: 五行取象 ================= -->
+        <section class="relative z-10 px-6 py-6 fade-in-up">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-4 bg-gold"></div>
+                <h2 class="font-serif text-xl font-bold">② 五行取象</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="relative w-full cursor-pointer group" onclick="showElemDesc('fire')">
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="font-serif font-bold text-fire">火 (曝光/热度)</span>
+                        <span class="text-fire tracking-widest">★★★★☆</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-border rounded-full overflow-hidden">
+                        <div class="h-full bg-fire w-0 transition-all duration-1000 ease-out elem-bar" data-width="80%"></div>
+                    </div>
+                </div>
+                <div class="relative w-full cursor-pointer group" onclick="showElemDesc('water')">
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="font-serif font-bold text-water">水 (人气/情绪)</span>
+                        <span class="text-water tracking-widest">★★★★☆</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-border rounded-full overflow-hidden">
+                        <div class="h-full bg-water w-0 transition-all duration-1000 ease-out elem-bar" data-width="80%"></div>
+                    </div>
+                </div>
+                <div class="relative w-full cursor-pointer group" onclick="showElemDesc('metal')">
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="font-serif font-bold text-metal">金 (审美/边界)</span>
+                        <span class="text-metal tracking-widest">★★★☆☆</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-border rounded-full overflow-hidden">
+                        <div class="h-full bg-metal w-0 transition-all duration-1000 ease-out elem-bar" data-width="60%"></div>
+                    </div>
+                </div>
+                <div class="relative w-full cursor-pointer group" onclick="showElemDesc('wood')">
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="font-serif font-bold text-wood">木 (创作/成长)</span>
+                        <span class="text-wood tracking-widest">★★★☆☆</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-border rounded-full overflow-hidden">
+                        <div class="h-full bg-wood w-0 transition-all duration-1000 ease-out elem-bar" data-width="60%"></div>
+                    </div>
+                </div>
+                <div class="relative w-full cursor-pointer group" onclick="showElemDesc('earth')">
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="font-serif font-bold text-earth text-[13px]">土 (稳定/落地不足)</span>
+                        <span class="text-earth tracking-widest">★★☆☆☆</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-border rounded-full overflow-hidden">
+                        <div class="h-full bg-earth w-0 transition-all duration-1000 ease-out elem-bar" data-width="40%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="elem-desc-box" class="mt-6 p-4 bg-ink text-paper text-sm rounded-sm shadow-md hidden opacity-0 transition-opacity duration-300">
+                <p id="elem-desc-text"></p>
+            </div>
+            <p class="text-xs text-ink/50 text-center mt-4">点击五行条查看详细解析</p>
+        </section>
+
+        <!-- ================= MODULE 3: 四象判断 ================= -->
+        <section class="relative z-10 px-6 py-6 fade-in-up">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-4 bg-gold"></div>
+                <h2 class="font-serif text-xl font-bold">③ 四象判断</h2>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="border border-border p-3 rounded-sm bg-white/40 cursor-pointer" onclick="toggleFourSymbol('ql')">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-6 h-6 rounded-full border border-wood flex items-center justify-center text-wood text-xs">木</div>
+                        <span class="font-serif font-bold text-sm">青龙位 (左)</span>
+                    </div>
+                    <p id="fs-ql" class="text-xs text-ink/70 leading-relaxed h-10 overflow-hidden transition-all duration-300 relative">
+                        事业生发，有作品输出、艺术突破、跨界合作机会。
+                        <span class="absolute bottom-0 right-0 bg-gradient-to-l from-white/90 pl-4 text-gold block w-full text-right">展开</span>
+                    </p>
+                </div>
+                <div class="border border-border p-3 rounded-sm bg-white/40 cursor-pointer" onclick="toggleFourSymbol('bh')">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-6 h-6 rounded-full border border-metal flex items-center justify-center text-metal text-xs">金</div>
+                        <span class="font-serif font-bold text-sm">白虎位 (右)</span>
+                    </div>
+                    <p id="fs-bh" class="text-xs text-ink/70 leading-relaxed h-10 overflow-hidden transition-all duration-300 relative">
+                        右侧红势外放，需防舆论口舌、合作误会与外界解读。
+                        <span class="absolute bottom-0 right-0 bg-gradient-to-l from-white/90 pl-4 text-gold block w-full text-right">展开</span>
+                    </p>
+                </div>
+                <div class="border border-border p-3 rounded-sm bg-white/40 cursor-pointer" onclick="toggleFourSymbol('zq')">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-6 h-6 rounded-full border border-fire flex items-center justify-center text-fire text-xs">火</div>
+                        <span class="font-serif font-bold text-sm">朱雀位 (上)</span>
+                    </div>
+                    <p id="fs-zq" class="text-xs text-ink/70 leading-relaxed h-10 overflow-hidden transition-all duration-300 relative">
+                        上方笔势上扬，利传播、曝光、宣传与作品声量。
+                        <span class="absolute bottom-0 right-0 bg-gradient-to-l from-white/90 pl-4 text-gold block w-full text-right">展开</span>
+                    </p>
+                </div>
+                <div class="border border-border p-3 rounded-sm bg-white/40 cursor-pointer" onclick="toggleFourSymbol('xw')">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-6 h-6 rounded-full border border-water flex items-center justify-center text-water text-xs">水</div>
+                        <span class="font-serif font-bold text-sm">玄武位 (下)</span>
+                    </div>
+                    <p id="fs-xw" class="text-xs text-ink/70 leading-relaxed h-10 overflow-hidden transition-all duration-300 relative">
+                        下方留白有阴影，暗藏压力，也有幕后贵人与老资源。
+                        <span class="absolute bottom-0 right-0 bg-gradient-to-l from-white/90 pl-4 text-gold block w-full text-right">展开</span>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= MODULE 4: 九宫飞星核心 ================= -->
+        <section class="relative z-10 px-6 py-6 fade-in-up">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-4 bg-gold"></div>
+                <h2 class="font-serif text-xl font-bold">④ 九宫飞星叠盘</h2>
+            </div>
+
+            <div class="bg-white/60 border border-border p-4 rounded-sm">
+                <div class="grid grid-cols-3 gap-1 mb-4">
+                    <button onclick="setNineStar('东南')" class="ns-btn py-3 border border-border text-xs font-serif text-ink/60 hover:bg-gold/10 focus:outline-none">东南<br><span class="text-[10px]">姻缘</span></button>
+                    <button onclick="setNineStar('正南')" class="ns-btn py-3 border border-border text-xs font-serif text-ink/60 hover:bg-gold/10 focus:outline-none">正南<br><span class="text-[10px]">五黄/名声</span></button>
+                    <button onclick="setNineStar('西南')" class="ns-btn py-3 border border-border text-xs font-serif text-ink/60 hover:bg-gold/10 focus:outline-none">西南<br><span class="text-[10px]">合作/破财</span></button>
+                    
+                    <button onclick="setNineStar('正东')" class="ns-btn py-3 border border-border text-xs font-serif text-ink/60 hover:bg-gold/10 focus:outline-none">正东<br><span class="text-[10px]">正财</span></button>
+                    <button onclick="setNineStar('中宫')" id="btn-center" class="ns-btn py-3 border border-gold bg-gold/10 text-xs font-serif font-bold text-ink focus:outline-none relative">中宫<br><span class="text-[10px]">桃花人脉</span><div class="absolute inset-0 border border-gold animate-pulse-slow"></div></button>
+                    <button onclick="setNineStar('正西')" class="ns-btn py-3 border border-border text-xs font-serif text-ink/60 hover:bg-gold/10 focus:outline-none">正西<br><span class="text-[10px]">口舌是非</span></button>
+                    
+                    <button onclick="setNineStar('东北')" class="ns-btn py-3 border border-border text-xs font-serif text-ink/60 hover:bg-gold/10 focus:outline-none opacity-50 cursor-not-allowed">东北</button>
+                    <button onclick="setNineStar('正北')" class="ns-btn py-3 border border-border text-xs font-serif text-ink/60 hover:bg-gold/10 focus:outline-none">正北<br><span class="text-[10px]">暗助贵人</span></button>
+                    <button onclick="setNineStar('西北')" class="ns-btn py-3 border border-border text-xs font-serif text-ink/60 hover:bg-gold/10 focus:outline-none">西北<br><span class="text-[10px]">病符压力</span></button>
+                </div>
+
+                <div class="bg-paper p-4 border-l-2 border-gold min-h-[100px]">
+                    <h4 id="ns-title" class="font-serif font-bold text-sm mb-2 text-ink">中宫：核心动象</h4>
+                    <p id="ns-desc" class="text-xs text-ink/80 leading-relaxed">
+                        2026丙午年，五黄入中宫。此头像红蓝核心笔触落中宫，叠加桃花人脉象，代表人气、粉丝互动和公众关注会成为核心主题。压力与热度同在。
+                    </p>
+                </div>
+            </div>
+            <p class="text-[10px] text-ink/40 text-center mt-2">点击九宫格不同方位查看运势叠象</p>
+        </section>
+
+        <!-- ================= MODULE 5: 事业 财运 婚姻 Tabs ================= -->
+        <section class="relative z-10 px-6 py-6 fade-in-up">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-4 bg-gold"></div>
+                <h2 class="font-serif text-xl font-bold">⑤ 核心领域分析</h2>
+            </div>
+
+            <div class="flex border border-gold rounded-sm overflow-hidden mb-4">
+                <button onclick="switchTab('career')" id="tab-career" class="flex-1 py-2 text-sm font-serif tab-active transition-colors">事业</button>
+                <button onclick="switchTab('wealth')" id="tab-wealth" class="flex-1 py-2 text-sm font-serif tab-inactive border-l transition-colors">财运</button>
+                <button onclick="switchTab('marriage')" id="tab-marriage" class="flex-1 py-2 text-sm font-serif tab-inactive border-l transition-colors">婚姻</button>
+            </div>
+
+            <div class="bg-white/50 border border-border p-5 rounded-sm min-h-[180px] relative">
+                
+                <div id="content-career" class="block transition-opacity duration-300">
+                    <h3 class="font-serif font-bold text-ink mb-3 border-b border-border/50 pb-2">作品发力，声量仍在，压力上升</h3>
+                    <p class="text-sm text-ink/80 leading-relaxed mb-4">
+                        2026年事业不是无机会，而是有明显传播象。适合高审美作品、艺术表达、舞台表现和长线口碑项目。建议稳作品，不抢一时热度，用高质量内容压住口舌。
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-[10px]">
+                        <span class="px-2 py-1 bg-ink/5 text-ink border border-ink/10 rounded-sm">作品优先</span>
+                        <span class="px-2 py-1 bg-ink/5 text-ink border border-ink/10 rounded-sm">营销克制</span>
+                        <span class="px-2 py-1 bg-ink/5 text-ink border border-ink/10 rounded-sm">舆论降噪</span>
+                    </div>
+                </div>
+
+                <div id="content-wealth" class="hidden transition-opacity duration-300">
+                    <h3 class="font-serif font-bold text-ink mb-3 border-b border-border/50 pb-2">正财可稳，商业可动，偏财莫急</h3>
+                    <p class="text-sm text-ink/80 leading-relaxed mb-4">
+                        财运来自作品收益、品牌合作与长线IP价值。但要严格筛选合作方，防范破财风险。宁可少接不乱接，宁可慢赚，也不要被短期高溢价牵动。
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-[10px]">
+                        <span class="px-2 py-1 bg-gold/10 text-ink border border-gold/30 rounded-sm">重合同</span>
+                        <span class="px-2 py-1 bg-gold/10 text-ink border border-gold/30 rounded-sm">重调性</span>
+                        <span class="px-2 py-1 bg-gold/10 text-ink border border-gold/30 rounded-sm">不贪快钱</span>
+                    </div>
+                </div>
+
+                <div id="content-marriage" class="hidden transition-opacity duration-300">
+                    <h3 class="font-serif font-bold text-ink mb-3 border-b border-border/50 pb-2">缘分不弱，外界关注强，宜慢稳</h3>
+                    <p class="text-sm text-ink/80 leading-relaxed mb-4">
+                        东南姻缘与桃花并动，感情宜低调慢稳，高度保护隐私边界。不宜被舆论节奏或公众讨论推动。需要能理解事业节奏并提供情绪稳定支持的伴侣。
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-[10px]">
+                        <span class="px-2 py-1 bg-fire/10 text-fire border border-fire/20 rounded-sm">低调慢稳</span>
+                        <span class="px-2 py-1 bg-fire/10 text-fire border border-fire/20 rounded-sm">保护隐私</span>
+                        <span class="px-2 py-1 bg-fire/10 text-fire border border-fire/20 rounded-sm">不被推动</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= MODULE 6: 2026 关键提醒 ================= -->
+        <section class="relative z-10 px-6 py-6 fade-in-up">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-4 bg-gold"></div>
+                <h2 class="font-serif text-xl font-bold">⑥ 2026年关键提醒</h2>
+            </div>
+
+            <div class="space-y-3">
+                <div class="flex items-start gap-3 p-3 bg-white/50 border border-border rounded-sm shadow-sm cursor-pointer hover:border-ink/30 transition" onclick="toggleAlert(this)">
+                    <div class="mt-1 w-2 h-2 bg-fire rounded-full flex-shrink-0"></div>
+                    <div>
+                        <h4 class="font-serif text-sm font-bold mb-1">事业舆论：作品优先，营销克制</h4>
+                        <p class="text-xs text-ink/70 hidden alert-desc mt-2">热度会有，但伴随口舌。重点不是制造话题，而是用作品质量承接关注，实施舆论降噪。</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-start gap-3 p-3 bg-white/50 border border-border rounded-sm shadow-sm cursor-pointer hover:border-ink/30 transition" onclick="toggleAlert(this)">
+                    <div class="mt-1 w-2 h-2 bg-metal rounded-full flex-shrink-0"></div>
+                    <div>
+                        <h4 class="font-serif text-sm font-bold mb-1">财运合作：重调性，不贪快钱</h4>
+                        <p class="text-xs text-ink/70 hidden alert-desc mt-2">最怕短期合作不匹配导致长期消耗。重视合同边界与长期品牌价值筛选。</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3 p-3 bg-white/50 border border-border rounded-sm shadow-sm cursor-pointer hover:border-ink/30 transition" onclick="toggleAlert(this)">
+                    <div class="mt-1 w-2 h-2 bg-water rounded-full flex-shrink-0"></div>
+                    <div>
+                        <h4 class="font-serif text-sm font-bold mb-1">感情边界：慢筛选，护隐私</h4>
+                        <p class="text-xs text-ink/70 hidden alert-desc mt-2">桃花动且外界关注动。感情发展不宜被公众节奏裹挟，关系以稳定、私密为先。</p>
+                    </div>
+                </div>
+            </div>
+            <p class="text-[10px] text-ink/40 mt-2 text-right">点击查看建议做法</p>
+        </section>
+
+        <!-- ================= MODULE 7: 化煞增运建议 (Accordion) ================= -->
+        <section class="relative z-10 px-6 py-6 pb-12 fade-in-up">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="w-1 h-4 bg-gold"></div>
+                <h2 class="font-serif text-xl font-bold">⑦ 气场调节建议</h2>
+            </div>
+
+            <div class="border-t border-border">
+                <div class="border-b border-border">
+                    <button onclick="toggleAcc('acc1')" class="w-full py-4 flex justify-between items-center text-left focus:outline-none">
+                        <span class="font-serif text-sm font-bold text-ink">补土稳局：增强现实承载</span>
+                        <span id="icon-acc1" class="text-gold text-lg transition-transform">+</span>
+                    </button>
+                    <div id="acc1" class="hidden pb-4 text-sm text-ink/70 px-2">
+                        建议在后续视觉呈现中加入米白、浅金、山石元素或方形边框。作用是稳住事业节奏，弥补原图留白过多带来的根基不稳，增强作品落地感。
+                    </div>
+                </div>
+                <div class="border-b border-border">
+                    <button onclick="toggleAcc('acc2')" class="w-full py-4 flex justify-between items-center text-left focus:outline-none">
+                        <span class="font-serif text-sm font-bold text-ink">补木生发：增强长期口碑</span>
+                        <span id="icon-acc2" class="text-gold text-lg transition-transform">+</span>
+                    </button>
+                    <div id="acc2" class="hidden pb-4 text-sm text-ink/70 px-2">
+                        可融入浅绿、竹叶、树枝等东方书写感纹理。木主生发，能利于创作力、自我成长与长期口碑，防止被短期流量迅速消耗。
+                    </div>
+                </div>
+                <div class="border-b border-border">
+                    <button onclick="toggleAcc('acc3')" class="w-full py-4 flex justify-between items-center text-left focus:outline-none">
+                        <span class="font-serif text-sm font-bold text-ink">控火减争：柔化舆论冲突</span>
+                        <span id="icon-acc3" class="text-gold text-lg transition-transform">+</span>
+                    </button>
+                    <div id="acc3" class="hidden pb-4 text-sm text-ink/70 px-2">
+                        红色可保留以维持热度，但不宜再加大面积正红。建议将红色降饱和，使用暗红、淡红或米金柔化边缘，以减轻口舌是非与外在冲突。
+                    </div>
+                </div>
+                <div class="border-b border-border">
+                    <button onclick="toggleAcc('acc4')" class="w-full py-4 flex justify-between items-center text-left focus:outline-none">
+                        <span class="font-serif text-sm font-bold text-ink">通水减压：保持人气流动</span>
+                        <span id="icon-acc4" class="text-gold text-lg transition-transform">+</span>
+                    </button>
+                    <div id="acc4" class="hidden pb-4 text-sm text-ink/70 px-2">
+                        蓝色主情绪与人气，需保留但不宜过冷过暗。建议采用浅蓝、雾蓝、灰蓝，避免深蓝黑压抑感过重，既保人气流动，又疏导内在情绪压力。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FOOTER ================= -->
+        <footer class="bg-ink text-paper px-6 py-10 relative z-10 text-center rounded-t-2xl">
+            <h3 class="font-serif text-xl gold-gradient-text font-bold mb-4">总断语</h3>
+            <p class="text-sm text-paper/80 leading-relaxed mb-6 px-2 text-justify">
+                红蓝交织，水火相激，金象成形，木藏笔势，土气不足。<br><br>此头像有事业声量、商业机会与感情动象，但舆论、合作和情绪消耗也同步增强。2026年最重要的不是更用力地火，而是让火有根、让水有序、让作品落地。
+            </p>
+            
+            <div class="w-12 h-[1px] bg-gold/30 mx-auto mb-6"></div>
+            
+            <p class="text-[10px] text-paper/40 tracking-wider">
+                民俗易学取象，仅供娱乐参考<br>内容由AI生成，不作为现实决策依据
+            </p>
+
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="mt-8 text-gold text-xs border border-gold/50 px-4 py-2 rounded-full hover:bg-gold hover:text-ink transition-colors">
+                ↑ 返回顶部
+            </button>
+        </footer>
+
+        <!-- AI Chat Modal -->
+        <div id="ai-chat-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+            <div class="bg-paper w-full max-w-[400px] h-[75vh] rounded-xl shadow-2xl flex flex-col overflow-hidden border border-gold/30 transform translate-y-10 transition-transform duration-300" id="ai-chat-container">
+                <div class="bg-ink text-gold px-4 py-3 flex justify-between items-center border-b border-gold/20">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                        <span class="font-serif font-bold text-sm">AI 玄学顾问</span>
+                    </div>
+                    <button onclick="toggleChatModal()" class="text-gold/70 hover:text-gold focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                    </button>
+                </div>
+                
+                <div id="chat-history" class="flex-1 overflow-y-auto p-4 space-y-4 bg-paper/50 custom-scrollbar">
+                    <div class="flex gap-2">
+                        <div class="w-8 h-8 rounded-full bg-ink flex items-center justify-center text-gold flex-shrink-0 font-serif text-xs">AI</div>
+                        <div class="bg-white border border-border p-3 rounded-lg rounded-tl-none shadow-sm text-sm text-ink/80 leading-relaxed">
+                            您好，我是您的专属AI玄学顾问。关于这份《2026丙午年头像分析报告》，您有什么想深入了解的吗？例如您可以问我：“今年事业上最需要注意什么？”
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3 border-t border-border bg-white flex items-end gap-2">
+                    <textarea id="chat-input" rows="1" class="flex-1 resize-none bg-paper/50 border border-border rounded-lg px-3 py-2 text-sm text-ink focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors" placeholder="输入您的问题..."></textarea>
+                    <button onclick="sendChatMessage()" id="send-btn" class="bg-ink text-gold px-4 py-2 rounded-lg text-sm font-medium hover:bg-ink/90 focus:outline-none transition-colors flex-shrink-0 disabled:opacity-50">
+                        发送
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleMod1() {
+            const text = document.getElementById('mod1-text');
+            if (text.classList.contains('line-clamp-3')) {
+                text.classList.remove('line-clamp-3');
+            } else {
+                text.classList.add('line-clamp-3');
+            }
+        }
+
+        const elemData = {
+            'fire': '【火象引动】红色笔触外放，代表2026年曝光度高、名气与热度并存。利于舞台和作品传播，但易引发情绪化讨论。',
+            'water': '【水象流动】蓝色笔触交织，代表人气、粉丝黏性强，资源流动快。但受外界情绪反馈影响大，需定心定性。',
+            'metal': '【金象成形】笔触锋利带切割感，代表审美在线、有商业价值。提醒接洽合作需严守合同规则与边界。',
+            'wood': '【木藏笔势】书写感中暗藏生发之气。代表具备长线创作潜力，需用实际作品不断浇灌方可成林。',
+            'earth': '【土气不足】背景留白多，虽轻盈但根基感弱。意味着名气易成空中楼阁，急需稳健团队与落地项目承载。'
+        };
+
+        function showElemDesc(type) {
+            const box = document.getElementById('elem-desc-box');
+            const text = document.getElementById('elem-desc-text');
+            text.innerHTML = elemData[type];
+            box.classList.remove('hidden');
+            setTimeout(() => {
+                box.classList.remove('opacity-0');
+            }, 10);
+        }
+
+        function toggleFourSymbol(id) {
+            const el = document.getElementById('fs-' + id);
+            const span = el.querySelector('span');
+            if (el.classList.contains('h-10')) {
+                el.classList.remove('h-10');
+                span.style.display = 'none';
+            } else {
+                el.classList.add('h-10');
+                span.style.display = 'block';
+            }
+        }
+
+        const nineStarData = {
+            '中宫': { title: '中宫：核心动象', desc: '红蓝核心笔触落中宫，叠加桃花人脉象，代表人气、粉丝互动和公众关注会成为核心主题。压力与热度同在。' },
+            '正南': { title: '正南：离宫逢五黄', desc: '红蓝上冲，名声与压力并存。曝光增强但伴随外界严格审视，宜降温不宜过度营销。' },
+            '正东': { title: '正东：震宫动正财', desc: '左侧动势激活正财，利于作品长线收益与稳定商业合作，忌讳短线投机。' },
+            '东南': { title: '东南：巽宫姻缘动', desc: '红蓝交织，感情人缘有动象。但受外界关注极强，宜低调慢稳，保护隐私。' },
+            '西南': { title: '西南：坤宫防破财', desc: '右上红势突显，商业承接需谨慎。警惕不合适项目造成的口碑与资源消耗。' },
+            '正西': { title: '正西：兑宫引口舌', desc: '右侧笔势外放，易引来杂音是非与外界误读。宜少言多做，用作品压阵。' },
+            '正北': { title: '正北：坎宫暗贵人', desc: '下方阴影承托，表面轻盈但暗中有老团队、长线资源与业内贵人默默支持。' },
+            '西北': { title: '西北：乾宫防消耗', desc: '需注意高强度曝光带来的身心压力、作息紊乱，谨防过度透支精神。' },
+            '东北': { title: '东北：艮宫暂歇', desc: '暂无明显动象指示，宜静观其变，蓄力储能。' }
+        };
+
+        function setNineStar(pos) {
+            if(pos === '东北') return; 
+            
+            document.querySelectorAll('.ns-btn').forEach(btn => {
+                btn.classList.remove('border-gold', 'bg-gold/10', 'font-bold', 'text-ink');
+                btn.classList.add('border-border', 'text-ink/60');
+                const pulse = btn.querySelector('.animate-pulse-slow');
+                if(pulse) pulse.remove();
+            });
+
+            const clickedBtn = Array.from(document.querySelectorAll('.ns-btn')).find(b => b.textContent.includes(pos));
+            if(clickedBtn) {
+                clickedBtn.classList.remove('border-border', 'text-ink/60');
+                clickedBtn.classList.add('border-gold', 'bg-gold/10', 'font-bold', 'text-ink');
+            }
+
+            document.getElementById('ns-title').innerText = nineStarData[pos].title;
+            document.getElementById('ns-desc').innerText = nineStarData[pos].desc;
+        }
+
+        function switchTab(tabId) {
+            ['career', 'wealth', 'marriage'].forEach(id => {
+                const btn = document.getElementById('tab-' + id);
+                if(id === tabId) {
+                    btn.classList.remove('tab-inactive');
+                    btn.classList.add('tab-active');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                }
+            });
+
+            ['career', 'wealth', 'marriage'].forEach(id => {
+                const content = document.getElementById('content-' + id);
+                if(id === tabId) {
+                    content.classList.remove('hidden');
+                    setTimeout(() => content.classList.remove('opacity-0'), 10);
+                } else {
+                    content.classList.add('hidden', 'opacity-0');
+                }
+            });
+        }
+
+        function toggleAlert(element) {
+            const desc = element.querySelector('.alert-desc');
+            if(desc.classList.contains('hidden')) {
+                desc.classList.remove('hidden');
+            } else {
+                desc.classList.add('hidden');
+            }
+        }
+
+        function toggleAcc(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(45deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        // ======= 头像上传与本地缓存逻辑 =======
+        const STORAGE_KEY = 'h5_avatar_data_url';
+
+        function handleAvatarUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                displayAvatar(dataUrl);
+                try {
+                    localStorage.setItem(STORAGE_KEY, dataUrl);
+                } catch (err) {
+                    console.warn('LocalStorage 写入失败，可能图片过大', err);
+                    alert('图片较大，本次预览有效，但无法长期保存在本地浏览器中。');
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function displayAvatar(dataUrl) {
+            const img = document.getElementById('avatar-img');
+            const placeholder = document.getElementById('avatar-placeholder');
+            const btnUpload = document.getElementById('btn-upload');
+            const btnClear = document.getElementById('btn-clear');
+
+            if(img && placeholder && btnUpload && btnClear) {
+                img.src = dataUrl;
+                img.classList.remove('hidden');
+                placeholder.classList.add('hidden');
+                btnUpload.innerText = '更换头像';
+                btnClear.classList.remove('hidden');
+            }
+        }
+
+        function clearAvatar() {
+            localStorage.removeItem(STORAGE_KEY);
+            const img = document.getElementById('avatar-img');
+            const placeholder = document.getElementById('avatar-placeholder');
+            const btnUpload = document.getElementById('btn-upload');
+            const btnClear = document.getElementById('btn-clear');
+            const input = document.getElementById('avatar-upload-input');
+
+            if(img && placeholder && btnUpload && btnClear && input) {
+                img.src = '';
+                img.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                btnUpload.innerText = '上传微博头像';
+                btnClear.classList.add('hidden');
+                input.value = ''; 
+            }
+        }
+
+        // 初始化加载本地头像
+        document.addEventListener("DOMContentLoaded", function() {
+            const savedAvatar = localStorage.getItem(STORAGE_KEY);
+            if (savedAvatar) {
+                displayAvatar(savedAvatar);
+            }
+        });
+        // ===================================
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        if (entry.target.classList.contains('fade-in-up')) {
+                            entry.target.classList.add('visible');
+                        }
+                        
+                        const bars = entry.target.querySelectorAll('.elem-bar');
+                        bars.forEach(bar => {
+                            setTimeout(() => {
+                                bar.style.width = bar.getAttribute('data-width');
+                            }, 200); 
+                        });
+
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-up').forEach((el) => {
+                observer.observe(el);
+            });
+        });
+
+        let isChatModalOpen = false;
+        let chatContext = [];
+        const systemPrompt = `你是一位精通东方玄学、民俗易学和九宫飞星的高级顾问。基于当前的『2026丙午年头像预测报告』，为客户（男性公众人物）解答疑问。
+报告核心结论：红蓝交织，水火相激，金象成形，木藏笔势，土气不足。
+事业有声量，财运要重合同筛选，感情需低调慢稳。
+请用专业、克制、高级、理性的语气回答，像一位经验丰富的古代幕僚或现代高级顾问。不要超过150字，尽量一语中的。不恐吓、不绝对化、不出现真实姓名、不使用Markdown特殊符号（如星号，仅使用纯文本换行）。如果用户询问无关问题，请委婉地将其引回头像分析和2026年运势。`;
+
+        function toggleChatModal() {
+            const modal = document.getElementById('ai-chat-modal');
+            const container = document.getElementById('ai-chat-container');
+            
+            isChatModalOpen = !isChatModalOpen;
+            
+            if (isChatModalOpen) {
+                modal.classList.remove('hidden');
+                void modal.offsetWidth;
+                modal.classList.remove('opacity-0');
+                container.classList.remove('translate-y-10');
+            } else {
+                modal.classList.add('opacity-0');
+                container.classList.add('translate-y-10');
+                setTimeout(() => {
+                    modal.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        async function sendChatMessage() {
+            const inputEl = document.getElementById('chat-input');
+            const text = inputEl.value.trim();
+            const sendBtn = document.getElementById('send-btn');
+            
+            if (!text) return;
+
+            appendMessage('user', text);
+            inputEl.value = '';
+            
+            sendBtn.disabled = true;
+            inputEl.disabled = true;
+            const loadingId = appendLoading();
+
+            chatContext.push({ role: "user", parts: [{ text: text }] });
+
+            const payload = {
+                contents: chatContext,
+                systemInstruction: {
+                    parts: [{ text: systemPrompt }]
+                },
+            };
+
+            const apiKey = ""; 
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                const result = await response.json();
+                removeElement(loadingId);
+                
+                if (result.candidates && result.candidates[0] && result.candidates[0].content) {
+                    const aiResponse = result.candidates[0].content.parts[0].text;
+                    appendMessage('model', aiResponse);
+                    chatContext.push({ role: "model", parts: [{ text: aiResponse }] });
+                } else {
+                    appendMessage('model', '抱歉，能量场产生了一点波动，请稍后再试。');
+                }
+            } catch (error) {
+                console.error("API Error:", error);
+                removeElement(loadingId);
+                appendMessage('model', '抱歉，网络连接似乎有些问题，请稍后再试。');
+            } finally {
+                sendBtn.disabled = false;
+                inputEl.disabled = false;
+                inputEl.focus();
+            }
+        }
+
+        function appendMessage(role, text) {
+            const historyEl = document.getElementById('chat-history');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = 'flex gap-2 ' + (role === 'user' ? 'flex-row-reverse' : '');
+            
+            const avatarHtml = role === 'user' 
+                ? `<div class="w-8 h-8 rounded-full bg-gold/20 border border-gold/40 flex items-center justify-center text-ink flex-shrink-0 font-serif text-xs">客</div>`
+                : `<div class="w-8 h-8 rounded-full bg-ink flex items-center justify-center text-gold flex-shrink-0 font-serif text-xs">AI</div>`;
+            
+            const bubbleHtml = role === 'user'
+                ? `<div class="bg-ink text-gold border border-gold/30 p-3 rounded-lg rounded-tr-none shadow-sm text-sm leading-relaxed max-w-[80%]">${escapeHtml(text)}</div>`
+                : `<div class="bg-white border border-border p-3 rounded-lg rounded-tl-none shadow-sm text-sm text-ink/80 leading-relaxed max-w-[80%] whitespace-pre-wrap">${escapeHtml(text)}</div>`;
+            
+            msgDiv.innerHTML = avatarHtml + bubbleHtml;
+            historyEl.appendChild(msgDiv);
+            historyEl.scrollTop = historyEl.scrollHeight;
+        }
+
+        function appendLoading() {
+            const historyEl = document.getElementById('chat-history');
+            const id = 'loading-' + Date.now();
+            const msgDiv = document.createElement('div');
+            msgDiv.id = id;
+            msgDiv.className = 'flex gap-2';
+            msgDiv.innerHTML = `
+                <div class="w-8 h-8 rounded-full bg-ink flex items-center justify-center text-gold flex-shrink-0 font-serif text-xs">AI</div>
+                <div class="bg-white border border-border p-3 rounded-lg rounded-tl-none shadow-sm flex items-center gap-1.5 h-10">
+                    <div class="w-1.5 h-1.5 bg-ink/40 rounded-full animate-bounce"></div>
+                    <div class="w-1.5 h-1.5 bg-ink/40 rounded-full animate-bounce" style="animation-delay: 0.15s"></div>
+                    <div class="w-1.5 h-1.5 bg-ink/40 rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+                </div>
+            `;
+            historyEl.appendChild(msgDiv);
+            historyEl.scrollTop = historyEl.scrollHeight;
+            return id;
+        }
+
+        function removeElement(id) {
+            const el = document.getElementById(id);
+            if (el) el.remove();
+        }
+
+        function escapeHtml(unsafe) {
+            return unsafe
+                 .replace(/&/g, "&amp;")
+                 .replace(/</g, "&lt;")
+                 .replace(/>/g, "&gt;")
+                 .replace(/"/g, "&quot;")
+                 .replace(/'/g, "&#039;");
+        }
+
+        const chatInput = document.getElementById('chat-input');
+        if (chatInput) {
+            chatInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendChatMessage();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+<!-- 请将头像图片命名为 avatar.jpg，并与本 HTML 文件放在同一目录。 -->
